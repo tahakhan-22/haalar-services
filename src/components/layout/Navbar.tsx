@@ -11,7 +11,7 @@ export default function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-neutral-100 transition-all duration-200">
+    <header className="sticky top-0 z-40 w-full bg-[#faf6f0]/95 backdrop-blur-md border-b border-neutral-200/70 transition-all duration-200">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
         {/* Brand Logo */}
         <Link href="/" id="navbar-brand-logo" className="flex items-center gap-2.5 group">

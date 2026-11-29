@@ -50,7 +50,7 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${anton.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col font-sans bg-white text-neutral-900 selection:bg-[#f54545] selection:text-white">
+      <body className="min-h-screen flex flex-col font-sans bg-[#faf6f0] text-neutral-900 selection:bg-[#f54545] selection:text-white">
         <VantaNetBackground variant="light" fixed className="z-0" />
         <JsonLd />
         <SmoothScrollProvider>

@@ -128,7 +128,7 @@ export default function VantaNetBackground({
       secondaryColor ?? (isDark ? 0xa50e19 : 0x94a3b8);
     const resolvedDotColor = dotColor ?? 0xf54545;
     const resolvedBgColor =
-      backgroundColor ?? (isDark ? 0x0a0a0a : 0xffffff);
+      backgroundColor ?? (isDark ? 0x0a0a0a : 0xfaf6f0);
 
     const cellStep = spacing ?? (isDark ? 19 : 22);
     const edgeMaxDist = maxDistance ?? cellStep * (isDark ? 1.65 : 1.62);
