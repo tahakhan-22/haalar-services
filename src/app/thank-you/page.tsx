@@ -30,7 +30,7 @@ export default function ThankYouPage() {
             </li>
             <li className="flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-[#f54545]" />
-              <span>We will prepare comparable module architecture diagrams from our 40+ deployed electronic systems.</span>
+              <span>We will prepare comparable module architecture diagrams from our 21 completed defense and industrial projects.</span>
             </li>
             <li className="flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-[#f54545]" />

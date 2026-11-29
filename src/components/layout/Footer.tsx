@@ -145,7 +145,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright & Policies */}
         <div className="pt-8 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <p>© 2026 Haalar Services. All rights reserved.</p>
+            <p>© 2020 Haalar Services. All rights reserved.</p>
             <Suspense fallback={null}>
               <EagleCredit />
             </Suspense>

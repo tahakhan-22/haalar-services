@@ -28,14 +28,14 @@ const FACILITIES = [
     focus: "PCB Reverse Engineering, SMT Assembly & RF Microwave Testing",
   },
   {
-    title: "Precision Mechanical & CNC Lab",
-    address: "Humak Industrial Complex, Islamabad",
-    focus: "Mil-Grade Heat-Dissipating Enclosures & Directional Antenna Masts",
+    title: "Turbat Technical Lab",
+    address: "Turbat, Balochistan",
+    focus: "Field Integration, RF Support & Regional Operations",
   },
   {
-    title: "RF & High-Frequency Testing Range",
-    address: "Islamabad Technical Facility",
-    focus: "GHz Spectrum Analysis, DDS Signal Sweepers & Countermeasure Evals",
+    title: "Quetta Technical Lab",
+    address: "Quetta, Balochistan",
+    focus: "System Testing, Maintenance & Tactical Support",
   },
 ];
 
@@ -61,28 +61,28 @@ export default function AboutUsPage() {
               Indigenous Innovation for Defense, Aerospace &amp; Industrial Systems
             </h2>
             <p className="text-neutral-600 text-base leading-relaxed">
-              <strong>Haalar Services</strong> is a premier engineering and manufacturing firm headquartered in the Humak Industrial Estate, Islamabad. Our mission is to provide indigenous and cost-effective hardware, electronic modules, and firmware solutions to the defense, aerospace, logistics, and critical security markets.
+              <strong>Haalar Services</strong> is a premier engineering and manufacturing firm founded on <strong>20 April 2020</strong> and headquartered in the Humak Industrial Estate, Islamabad. Our mission is to provide indigenous and cost-effective hardware, electronic modules, and firmware solutions to the defense, aerospace, logistics, and critical security markets.
             </p>
             <p className="text-neutral-600 text-base leading-relaxed">
-              Our multidisciplinary engineering team combines electrical engineers, mechanical designers, and embedded software architects. We bridge the gap between initial ideation and turnkey production, executing advanced <strong>Original Design Manufacturing (ODM)</strong>, <strong>Original Equipment Manufacturing (OEM)</strong>, and multi-layer <strong>PCB reverse engineering</strong> under strict IPC standards.
+              Our 29-member multidisciplinary engineering team combines electrical engineers, mechanical designers, and embedded software architects. We bridge the gap between initial ideation and turnkey production, executing advanced <strong>Original Design Manufacturing (ODM)</strong>, <strong>Original Equipment Manufacturing (OEM)</strong>, and multi-layer <strong>PCB reverse engineering</strong> under strict IPC standards.
             </p>
 
             <div className="pt-4 flex flex-wrap gap-6 border-t border-neutral-100">
               <div>
+                <span className="text-3xl font-extrabold text-neutral-900">2020</span>
+                <p className="text-xs text-neutral-500 font-semibold mt-0.5">Founded (20 April 2020)</p>
+              </div>
+              <div>
+                <span className="text-3xl font-extrabold text-[#f54545]">21</span>
+                <p className="text-xs text-neutral-500 font-semibold mt-0.5">Projects Completed</p>
+              </div>
+              <div>
+                <span className="text-3xl font-extrabold text-neutral-900">29</span>
+                <p className="text-xs text-neutral-500 font-semibold mt-0.5">Team Members</p>
+              </div>
+              <div>
                 <span className="text-3xl font-extrabold text-neutral-900">IPC-A-610</span>
                 <p className="text-xs text-neutral-500 font-semibold mt-0.5">Manufacturing Standard</p>
-              </div>
-              <div>
-                <span className="text-3xl font-extrabold text-[#f54545]">100%</span>
-                <p className="text-xs text-neutral-500 font-semibold mt-0.5">Indigenous Capability</p>
-              </div>
-              <div>
-                <span className="text-3xl font-extrabold text-neutral-900">40+</span>
-                <p className="text-xs text-neutral-500 font-semibold mt-0.5">Electronic Systems Shipped</p>
-              </div>
-              <div>
-                <span className="text-3xl font-extrabold text-neutral-900">Plot 261</span>
-                <p className="text-xs text-neutral-500 font-semibold mt-0.5">Humak Industrial Estate</p>
               </div>
             </div>
           </div>

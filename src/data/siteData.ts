@@ -10,7 +10,7 @@ export const ANNOUNCEMENT_ITEMS = [
   "Indigenous R&D, OEM & ODM Engineering Solutions",
   "IPC Military & Industrial Standards Certified Manufacturing",
   "Islamabad (HQ) · Humak Industrial Estate · Global Delivery",
-  "40+ Advanced Electronic Modules & Defense Systems Deployed",
+  "21+ Defense & Industrial Projects Completed · 29-Member Engineering Team",
 ];
 
 export const NAV_SERVICES: NavItem[] = [
