@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { MapPin, ArrowRight, CheckCircle2, ShieldCheck, ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/common/PageHeader";
@@ -22,7 +23,7 @@ export function generateStaticParams() {
   ];
 }
 
-export default async function LocationServicePage({
+async function LocationServiceContent({
   params,
 }: {
   params: Promise<{ city: string; service: string }>;
@@ -145,5 +146,17 @@ export default async function LocationServicePage({
         </div>
       </section>
     </div>
+  );
+}
+
+export default function LocationServicePage({
+  params,
+}: {
+  params: Promise<{ city: string; service: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
+      <LocationServiceContent params={params} />
+    </Suspense>
   );
 }

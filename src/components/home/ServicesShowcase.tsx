@@ -4,13 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Cpu, Layers, Shield, Radio, Wrench, Check, Microchip } from "lucide-react";
-
-const SERVICE_CARD_BACKGROUNDS: Record<string, string> = {
-  "/services/odm-manufacturing": "/img/service-odm-bg.jpg",
-  "/services/oem-production": "/img/service-oem-bg.jpg",
-  "/services/research-development": "/img/service-rd-bg.jpg",
-  "/services/legacy-modernization": "/img/service-legacy-bg.jpg",
-};
+import { SERVICE_CARD_BACKGROUNDS } from "@/data/siteData";
 
 const MANUFACTURING_SERVICES = [
   {
@@ -136,12 +130,12 @@ export default function ServicesShowcase() {
                       alt=""
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover object-center pointer-events-none z-0 opacity-100 contrast-105"
+                      className="object-cover object-right pointer-events-none z-0 opacity-95"
                       aria-hidden="true"
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/40 to-white/72 pointer-events-none z-0"
+                      className="absolute inset-0 bg-gradient-to-r from-[#faf6f0]/95 via-[#faf6f0]/75 to-[#faf6f0]/20 pointer-events-none z-0"
                     />
                   </>
                 )}

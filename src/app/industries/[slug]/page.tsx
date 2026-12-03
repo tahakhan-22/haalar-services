@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 import PageHeader from "@/components/common/PageHeader";
@@ -141,7 +142,7 @@ export function generateStaticParams() {
   ];
 }
 
-export default async function IndustryDetailPage({
+async function IndustryDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -247,5 +248,17 @@ export default async function IndustryDetailPage({
         </div>
       </div>
     </div>
+  );
+}
+
+export default function IndustryDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
+      <IndustryDetailContent params={params} />
+    </Suspense>
   );
 }

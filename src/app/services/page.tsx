@@ -1,7 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Cpu, Layers, Radio, Shield, Wrench, Search, Zap, Check, Settings, Terminal } from "lucide-react";
 import PageHeader from "@/components/common/PageHeader";
 import VantaNetBackground from "@/components/common/VantaNetBackground";
+import { SERVICE_CARD_BACKGROUNDS } from "@/data/siteData";
 
 const ALL_SERVICES = [
   {
@@ -135,53 +137,73 @@ export default function ServicesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {ALL_SERVICES.map((srv) => {
             const Icon = srv.icon;
+            const bgImage = SERVICE_CARD_BACKGROUNDS[`/services/${srv.slug}`];
             return (
               <div
                 key={srv.slug}
-                className="bg-white rounded-3xl p-8 sm:p-10 border border-neutral-200 hover-card-elevate flex flex-col justify-between"
+                className="relative overflow-hidden bg-white rounded-3xl p-8 sm:p-10 border border-neutral-200 hover-card-elevate flex flex-col justify-between"
               >
-                <div>
+                {bgImage && (
+                  <>
+                    <Image
+                      src={bgImage}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover object-right pointer-events-none z-0 opacity-95"
+                      aria-hidden="true"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-r from-[#faf6f0]/95 via-[#faf6f0]/75 to-[#faf6f0]/20 pointer-events-none z-0"
+                    />
+                  </>
+                )}
+
+                <div className="relative z-10">
                   <div className="flex items-center justify-between mb-6">
-                    <div className="size-12 rounded-2xl bg-red-50 text-[#f54545] flex items-center justify-center">
+                    <div className="size-12 rounded-2xl bg-red-50/90 text-[#f54545] flex items-center justify-center border border-red-100/80 backdrop-blur-xs">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-neutral-100 text-neutral-600">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/85 text-neutral-700 border border-neutral-200/70 backdrop-blur-xs">
                       {srv.category}
                     </span>
                   </div>
 
-                  <h2 className="text-2xl font-bold text-neutral-900">
+                  <h2 className="text-2xl font-bold text-neutral-950">
                     {srv.title}
                   </h2>
 
-                  <p className="text-neutral-600 text-sm mt-3 leading-relaxed">
+                  <p className={`text-sm mt-3 leading-relaxed ${bgImage ? "text-neutral-900 font-medium" : "text-neutral-600"}`}>
                     {srv.desc}
                   </p>
 
-                  <div className="mt-6 pt-6 border-t border-neutral-100">
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-bold block mb-3">
+                  <div className={`mt-6 pt-6 border-t ${bgImage ? "border-neutral-900/15" : "border-neutral-100"}`}>
+                    <span className={`text-xs font-mono uppercase tracking-wider font-bold block mb-3 ${bgImage ? "text-neutral-700" : "text-neutral-400"}`}>
                       Core Engineering Scope
                     </span>
                     <ul className="space-y-2">
                       {srv.capabilities.map((cap, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs font-semibold text-neutral-700">
-                          <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                        <li key={i} className={`flex items-start gap-2 text-xs font-semibold ${bgImage ? "text-neutral-950" : "text-neutral-700"}`}>
+                          <Check className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${bgImage ? "text-emerald-600" : "text-emerald-500"}`} />
                           <span>{cap}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="mt-4 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+                  <div className={`mt-4 p-3 rounded-xl border ${bgImage ? "bg-white/75 border-neutral-200/80 backdrop-blur-xs" : "bg-neutral-50 border-neutral-100"}`}>
                     <span className="text-[11px] text-neutral-500 block">Deliverable Benchmark:</span>
                     <span className="text-xs font-bold text-neutral-800">{srv.deliverable}</span>
                   </div>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-neutral-100 flex items-center justify-between">
+                <div className={`relative z-10 mt-8 pt-6 border-t flex items-center justify-between ${bgImage ? "border-neutral-900/15" : "border-neutral-100"}`}>
                   <Link
                     href={`/services/${srv.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#f54545] hover:text-[#a50e19] transition-colors"
+                    className={`inline-flex items-center gap-1.5 text-sm font-bold transition-colors ${
+                      bgImage ? "text-[#c81e1e] hover:text-[#991b1b]" : "text-[#f54545] hover:text-[#a50e19]"
+                    }`}
                   >
                     <span>View Specifications & Case Studies</span>
                     <ArrowUpRight className="w-4 h-4" />

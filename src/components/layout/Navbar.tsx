@@ -181,7 +181,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-neutral-200 px-6 py-6 space-y-4 shadow-xl">
+        <div className="lg:hidden bg-[#faf6f0] border-b border-neutral-200 px-6 py-6 space-y-4 shadow-xl">
           <Link
             href="/about-us"
             onClick={() => setMobileMenuOpen(false)}
@@ -189,23 +189,20 @@ export default function Navbar() {
           >
             About us
           </Link>
-          <div className="border-t border-neutral-100 pt-3">
-            <span className="text-xs uppercase tracking-wider font-bold text-neutral-400">
-              Services
-            </span>
-            <div className="grid grid-cols-1 gap-2 mt-2 pl-2">
-              {NAV_SERVICES.slice(0, 5).map((s) => (
-                <Link
-                  key={s.href}
-                  href={s.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm font-medium text-neutral-700 hover:text-[#f54545] py-1"
-                >
-                  {s.label}
-                </Link>
-              ))}
-            </div>
-          </div>
+          <Link
+            href="/services"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-base font-semibold text-neutral-800 hover:text-[#f54545]"
+          >
+            Services
+          </Link>
+          <Link
+            href="/industries"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-base font-semibold text-neutral-800 hover:text-[#f54545]"
+          >
+            Industries
+          </Link>
           <Link
             href="/portfolio"
             onClick={() => setMobileMenuOpen(false)}
@@ -218,7 +215,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="block text-base font-semibold text-neutral-800 hover:text-[#f54545]"
           >
-            Insights & Research
+            Insights
           </Link>
           <div className="pt-2">
             <Link

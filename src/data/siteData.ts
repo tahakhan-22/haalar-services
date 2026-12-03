@@ -58,6 +58,17 @@ export const NAV_SERVICES: NavItem[] = [
   },
 ];
 
+export const SERVICE_CARD_BACKGROUNDS: Record<string, string> = {
+  "/services/odm-manufacturing": "/img/service-odm-bg.jpg",
+  "/services/oem-production": "/img/service-oem-bg.jpg",
+  "/services/research-development": "/img/service-rd-bg.jpg",
+  "/services/legacy-modernization": "/img/service-legacy-bg.jpg",
+  "/services/pcb-reverse-engineering": "/img/service-pcb-re-bg.jpg",
+  "/services/rf-microwave-systems": "/img/service-rf-bg.jpg",
+  "/services/embedded-firmware": "/img/service-firmware-bg.jpg",
+  "/services/component-decoding": "/img/service-decoding-bg.jpg",
+};
+
 export const NAV_INDUSTRIES: NavItem[] = [
   { label: "Defense & National Security", href: "/industries/defense", description: "Counter-UAS, RF countermeasures, and secure communication systems." },
   { label: "Aerospace & Avionics", href: "/industries/aerospace", description: "High-reliability ruggedized electronics and telemetry interfaces." },
@@ -158,15 +169,35 @@ export const COMPLIANCE_ITEMS = [
   },
 ];
 
-export const FOUNDATION_MODELS = [
-  { name: "Altium Designer", provider: "EDA Tools", capability: "High-Density Multi-Layer PCB Layouts" },
-  { name: "Direct Digital Synthesis", provider: "RF Core", capability: "High-Speed Frequency Modulation" },
-  { name: "MATLAB & Simulink", provider: "Simulation", capability: "RF Filter & Signal Processing Modeling" },
-  { name: "Embedded C / C++", provider: "Firmware", capability: "Deterministic Bare-Metal & RTOS Control" },
-  { name: "Keysight / R&S Analyzers", provider: "Lab Testing", capability: "GHz Spectrum & Harmonic Verification" },
-  { name: "Precision CNC Milling", provider: "Mechanical", capability: "Mil-Grade Heat-Dissipating Enclosures" },
-  { name: "PCB Reverse Engineering Lab", provider: "De-Layering", capability: "Micro-Sectioning & Netlist Extraction" },
-  { name: "VCO / PLL Architectures", provider: "Oscillators", capability: "Low-Phase-Noise RF Signal Generation" },
+export const INDIGENOUS_ADVANTAGES = [
+  {
+    tag: "01 · Sovereign IP",
+    title: "Full IP & Schematic Ownership",
+    description:
+      "Every schematic, Gerber file, firmware source, and mechanical CAD model stays under sovereign client control with zero proprietary vendor lock-in.",
+    versus: "Foreign black-box lock-in",
+  },
+  {
+    tag: "02 · Rapid Turnaround",
+    title: "Local Islamabad R&D & Rapid Support",
+    description:
+      "Direct engineering access at our Humak Industrial Estate HQ alongside regional labs in Turbat and Quetta for rapid field diagnostics and deployment.",
+    versus: "Months-long overseas RMAs",
+  },
+  {
+    tag: "03 · Mission Adaptability",
+    title: "Custom Threat-Profile Tuning",
+    description:
+      "Software-defined DDS and SDR architectures tailored to your exact operational bands, threat waveforms, and platform power constraints.",
+    versus: "Rigid off-the-shelf imports",
+  },
+  {
+    tag: "04 · Lifecycle Value",
+    title: "Component-Level Lifecycle Repair",
+    description:
+      "Micro-soldering, BGA rework, PCB reverse engineering, and pin-compatible component substitution that keep mission hardware operational for decades.",
+    versus: "Costly full-unit replacement",
+  },
 ];
 
 export const FAQS = [

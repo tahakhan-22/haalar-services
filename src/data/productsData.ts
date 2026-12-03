@@ -570,6 +570,21 @@ export const STATIC_PRODUCT_SLUGS = [
   ...Object.keys(PRODUCT_ALIASES),
 ];
 
+export const PRODUCT_CARD_BACKGROUNDS: Record<string, string> = {
+  "green-arrow-wideband": "/img/product-green-arrow-wideband.jpg",
+  "green-arrow-threat-based": "/img/product-green-arrow-threat-based.jpg",
+  "uav-quadcopter-jammers": "/img/product-uav-quadcopter-jammers.jpg",
+  "handheld-jammer": "/img/product-handheld-jammer.jpg",
+  "uav-quadcopter-detector": "/img/product-uav-quadcopter-detector.jpg",
+  "digital-direction-finder": "/img/product-digital-direction-finder.jpg",
+  "jammer-testing-device": "/img/product-jammer-testing-device.jpg",
+  "secure-information-system": "/img/product-secure-information-system.jpg",
+  "secure-communication-system": "/img/product-secure-communication-system.jpg",
+  "decoy-systems": "/img/product-decoy-systems.jpg",
+  "gps-anti-jamming": "/img/product-gps-anti-jamming.jpg",
+  "gcs-drones-swarm": "/img/product-gcs-drones-swarm.jpg",
+};
+
 export function getProductBySlug(slug: string): ProductItem | undefined {
   const canonicalSlug = PRODUCT_ALIASES[slug] ?? slug;
   return HAALAR_PRODUCTS.find((p) => p.slug === canonicalSlug);

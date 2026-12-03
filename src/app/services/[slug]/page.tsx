@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Cpu, ShieldCheck, Sparkles, Layers, ArrowUpRight, Radio, Wrench, Search, Zap, Terminal, Settings } from "lucide-react";
 import PageHeader from "@/components/common/PageHeader";
@@ -310,7 +311,7 @@ export function generateStaticParams() {
   ];
 }
 
-export default async function ServiceDetailPage({
+async function ServiceDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -448,5 +449,17 @@ export default async function ServiceDetailPage({
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
+      <ServiceDetailContent params={params} />
+    </Suspense>
   );
 }

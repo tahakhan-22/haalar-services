@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft, Clock, Sparkles, ArrowRight } from "lucide-react";
 
@@ -12,7 +13,7 @@ export function generateStaticParams() {
   ];
 }
 
-export default async function BlogPostPage({
+async function BlogPostContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -138,5 +139,17 @@ export default async function BlogPostPage({
         </div>
       </div>
     </article>
+  );
+}
+
+export default function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
+      <BlogPostContent params={params} />
+    </Suspense>
   );
 }

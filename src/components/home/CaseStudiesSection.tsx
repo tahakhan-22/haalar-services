@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { CASE_STUDIES } from "@/data/siteData";
+import { PRODUCT_CARD_BACKGROUNDS } from "@/data/productsData";
 
 export default function CaseStudiesSection() {
   return (
@@ -32,66 +34,86 @@ export default function CaseStudiesSection() {
 
         {/* Products Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {CASE_STUDIES.map((study) => (
-            <div
-              key={study.slug}
-              className={`rounded-3xl p-8 border border-neutral-200/80 bg-gradient-to-br ${study.bgClass} hover-card-elevate flex flex-col justify-between`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="text-xs uppercase font-mono tracking-wider font-bold text-neutral-500">
-                    {study.category}
-                  </span>
-                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white shadow-xs border border-neutral-200">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span className="text-xs font-bold text-neutral-900">
-                      Field Verified
+          {CASE_STUDIES.map((study) => {
+            const bgImage = PRODUCT_CARD_BACKGROUNDS[study.slug];
+            return (
+              <div
+                key={study.slug}
+                className={`relative overflow-hidden rounded-3xl p-8 border border-neutral-200/80 bg-gradient-to-br ${study.bgClass} hover-card-elevate flex flex-col justify-between`}
+              >
+                {bgImage && (
+                  <>
+                    <Image
+                      src={bgImage}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-right pointer-events-none z-0 opacity-95"
+                      aria-hidden="true"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-r from-[#faf6f0]/95 via-[#faf6f0]/80 to-[#faf6f0]/25 pointer-events-none z-0"
+                    />
+                  </>
+                )}
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="text-xs uppercase font-mono tracking-wider font-bold text-neutral-500">
+                      {study.category}
                     </span>
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white shadow-xs border border-neutral-200">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                      <span className="text-xs font-bold text-neutral-900">
+                        Field Verified
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Big Metric Display */}
+                  <div className="my-4">
+                    <div className="text-3xl sm:text-4xl font-extrabold text-neutral-950 tracking-tight">
+                      {study.metric}
+                    </div>
+                    <span className="text-xs sm:text-sm font-bold text-[#f54545] uppercase tracking-wide">
+                      {study.metricLabel}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-neutral-900 mt-4">
+                    {study.title}
+                  </h3>
+
+                  <p className="text-neutral-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                    {study.summary}
+                  </p>
+
+                  {/* Tech Pills */}
+                  <div className="flex flex-wrap gap-1.5 mt-6">
+                    {study.tags.map((t, i) => (
+                      <span
+                        key={i}
+                        className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 text-neutral-700 border border-neutral-200/60"
+                      >
+                        {t}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
-                {/* Big Metric Display */}
-                <div className="my-4">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-neutral-950 tracking-tight">
-                    {study.metric}
-                  </div>
-                  <span className="text-xs sm:text-sm font-bold text-[#f54545] uppercase tracking-wide">
-                    {study.metricLabel}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-neutral-900 mt-4">
-                  {study.title}
-                </h3>
-
-                <p className="text-neutral-600 text-xs sm:text-sm mt-3 leading-relaxed">
-                  {study.summary}
-                </p>
-
-                {/* Tech Pills */}
-                <div className="flex flex-wrap gap-1.5 mt-6">
-                  {study.tags.map((t, i) => (
-                    <span
-                      key={i}
-                      className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 text-neutral-700 border border-neutral-200/60"
-                    >
-                      {t}
-                    </span>
-                  ))}
+                <div className="relative z-10 mt-8 pt-6 border-t border-neutral-200/60">
+                  <Link
+                    href={`/portfolio/${study.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-900 hover:text-[#f54545] transition-colors"
+                  >
+                    <span>View Technical Specifications</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
-
-              <div className="mt-8 pt-6 border-t border-neutral-200/60">
-                <Link
-                  href={`/portfolio/${study.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-900 hover:text-[#f54545] transition-colors"
-                >
-                  <span>View Technical Specifications</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
